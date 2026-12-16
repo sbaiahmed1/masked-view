@@ -13,3 +13,6 @@ dist/
 local.properties
 msbuild.binlog
 node_modules/
+
+# Gems installed by `bundle install` (BUNDLE_PATH in .bundle/config)
+.bundle/ruby/

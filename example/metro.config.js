@@ -1,11 +1,3 @@
-const { makeMetroConfig } = require('@rnx-kit/metro-config');
-module.exports = makeMetroConfig({
-  transformer: {
-    getTransformOptions: async () => ({
-      transform: {
-        experimentalImportSupport: false,
-        inlineRequires: false,
-      },
-    }),
-  },
-});
+const { getDefaultConfig, mergeConfig } = require('@react-native/metro-config');
+
+module.exports = mergeConfig(getDefaultConfig(__dirname), {});
