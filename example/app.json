@@ -3,6 +3,10 @@
   "displayName": "MaskedViewExample",
   "components": [
     {
+      "appKey": "MaskedViewChecksExample",
+      "displayName": "Architecture checks"
+    },
+    {
       "appKey": "MaskedViewExample",
       "displayName": "MaskedViewExample"
     },
@@ -16,9 +20,21 @@
     }
   ],
   "resources": {
-    "android": ["dist/res", "dist/main.android.jsbundle"],
-    "ios": ["dist/assets", "dist/main.ios.jsbundle"],
-    "macos": ["dist/assets", "dist/main.macos.jsbundle"],
-    "windows": ["dist/assets", "dist/main.windows.bundle"]
+    "android": [
+      "dist/res",
+      "dist/main.android.jsbundle"
+    ],
+    "ios": [
+      "dist/assets",
+      "dist/main.ios.jsbundle"
+    ],
+    "macos": [
+      "dist/assets",
+      "dist/main.macos.jsbundle"
+    ],
+    "windows": [
+      "dist/assets",
+      "dist/main.windows.bundle"
+    ]
   }
 }
