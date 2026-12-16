@@ -1,38 +1,36 @@
 package org.reactnative.maskedview;
 
-import android.view.View;
-import android.widget.Toast;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.facebook.react.bridge.ReadableArray;
-import com.facebook.react.bridge.ReadableMap;
-import com.facebook.react.common.MapBuilder;
-import com.facebook.react.uimanager.SimpleViewManager;
+import com.facebook.react.module.annotations.ReactModule;
 import com.facebook.react.uimanager.ThemedReactContext;
-import com.facebook.react.uimanager.ViewGroupManager;
 import com.facebook.react.uimanager.annotations.ReactProp;
+import com.facebook.react.views.view.ReactViewManager;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+/**
+ * Extends ReactViewManager so that RNCMaskedView takes every View prop
+ * (borders, overflow, pointerEvents...) on both architectures. Props are
+ * set through the @ReactProp setters, so no codegen delegate is needed.
+ */
+@ReactModule(name = RNCMaskedViewManager.REACT_CLASS)
+public class RNCMaskedViewManager extends ReactViewManager {
+  public static final String REACT_CLASS = "RNCMaskedView";
 
-public class RNCMaskedViewManager extends ViewGroupManager<RNCMaskedView> {
-  private static final String REACT_CLASS = "RNCMaskedView";
-
+  @NonNull
   @Override
   public String getName() {
     return REACT_CLASS;
   }
 
+  @NonNull
   @Override
-  protected RNCMaskedView createViewInstance(ThemedReactContext themedReactContext) {
+  public RNCMaskedView createViewInstance(@NonNull ThemedReactContext themedReactContext) {
     return new RNCMaskedView(themedReactContext);
   }
 
   @ReactProp(name = "androidRenderingMode")
   public void setAndroidRenderingMode(RNCMaskedView view, @Nullable String renderingMode) {
-    if (renderingMode != null) {
-      view.setRenderingMode(renderingMode);
-    }
+    view.setRenderingMode(renderingMode != null ? renderingMode : "hardware");
   }
 }

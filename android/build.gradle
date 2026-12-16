@@ -16,6 +16,8 @@ buildscript {
 }
 
 apply plugin: 'com.android.library'
+// Runs codegen for the RNCMaskedView spec (js/RNCMaskedViewNativeComponent.js).
+apply plugin: 'com.facebook.react'
 
 def agpVersion = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')[0].toInteger()
 def shouldUseNameSpace = agpVersion >= 7

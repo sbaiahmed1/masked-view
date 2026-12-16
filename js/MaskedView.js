@@ -9,9 +9,9 @@
  */
 
 import * as React from 'react';
-import { View, StyleSheet, requireNativeComponent } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 
-const RNCMaskedView = requireNativeComponent<any>('RNCMaskedView');
+import RNCMaskedView from './RNCMaskedViewNativeComponent';
 
 import type { MaskedViewProps } from './MaskedViewTypes';
 
@@ -71,7 +71,13 @@ export default class MaskedView extends React.Component<MaskedViewProps> {
 
     return (
       <RNCMaskedView {...otherViewProps}>
-        <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        {/* The native view takes its first child as the mask, so this
+            wrapper must never be flattened away. */}
+        <View
+          collapsable={false}
+          pointerEvents="none"
+          style={StyleSheet.absoluteFill}
+        >
           {maskElement}
         </View>
         {children}
